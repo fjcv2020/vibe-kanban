@@ -9,6 +9,9 @@ Fuentes: Agent Skills (agentskills.io) y dotagents (repo local en C:\Users\fjcam
 - Alcance de configuracion: ambos (global y workspace).
 - No auto-sync por cambios (sin watcher); sync manual con opcion de ejecutar antes de run.
 - Ralphy: soportar ambos modos (task unico y PRD).
+- Nombre del executor: `RALPHY`.
+- Windows: symlink por defecto, fallback copy mode opcional (OFF por defecto).
+- PRD para Ralphy: usar `description`; si esta vacio, usar `title`.
 
 ## Objetivos
 - Unificar configuracion de skills/commands/hooks/AGENTS/CLAUDE con un origen canonico (.agents).
@@ -48,14 +51,14 @@ Fuentes: Agent Skills (agentskills.io) y dotagents (repo local en C:\Users\fjcam
 - Vincularlos a carpetas nativas de las CLIs (ver tabla de mapeo).
 
 ### 4) Ralphy Loop Executor
-- Nuevo executor llamado `RALPHY` (o `RALPHY_LOOP`).
+- Nuevo executor llamado `RALPHY`.
 - Config:
   - `command` (por defecto `ralphy`, con opcion `ralphy.sh`).
   - `args` (flags de Ralphy).
   - `working_dir` (worktree actual).
 - Modos:
   - Task unico: `ralphy "<task title>"`
-  - PRD: generar PRD.md desde la tarea y ejecutar `ralphy --prd <file>`
+  - PRD: generar PRD.md desde `description` (fallback `title`) y ejecutar `ralphy --prd <file>`
 - Permitir seleccionar motor subyacente: `--codex`, `--cursor`, `--opencode`, `--qwen`, `--droid`.
 
 ## Mapeo de enlaces (basado en dotagents)
@@ -96,7 +99,7 @@ Scope project:
 - Sin watcher de cambios. Sync manual + opcion previa a run.
 - Resiliente en Windows (symlink/permissions):
   - Si falla symlink, mostrar instruccion de permisos.
-  - Opcion fallback: copy mode (si se aprueba).
+  - Opcion fallback: copy mode (OFF por defecto).
 - Log claro en UI para cambios y conflictos.
 
 ## Seguridad
@@ -123,6 +126,4 @@ Scope project:
 - M4: UX completa + logs
 
 ## Preguntas abiertas
-- Confirmar nombre final del executor Ralphy.
-- Decidir si implementar fallback copy mode para Windows.
-- Definir si el PRD generado para Ralphy sale del task description o del campo description.
+- Ninguna por ahora.
