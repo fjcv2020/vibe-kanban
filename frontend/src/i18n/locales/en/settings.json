@@ -13,9 +13,15 @@
         "agentsDesc": "Coding agent configurations",
         "mcp": "MCP Servers",
         "mcpDesc": "Model Context Protocol servers",
+        "skills-sync": "Skills & Sync",
+        "skills-syncDesc": "Sync skills, commands, and hooks",
         "organizations": "Organization Settings",
         "organizationsDesc": "Manage organization members and permissions"
       }
+    },
+    "skillsSync": {
+      "title": "Skills & Sync",
+      "description": "Configure .agents sync, skills, and CLI links."
     },
     "general": {
       "loading": "Loading settings...",

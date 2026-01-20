@@ -17,6 +17,65 @@ fn default_pr_auto_description_enabled() -> bool {
     true
 }
 
+fn default_sync_clients() -> Vec<AgentSyncClient> {
+    vec![
+        AgentSyncClient::Claude,
+        AgentSyncClient::Factory,
+        AgentSyncClient::Codex,
+        AgentSyncClient::Cursor,
+        AgentSyncClient::Opencode,
+    ]
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, TS, PartialEq, Eq)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+#[ts(use_ts_enum)]
+pub enum AgentSyncScope {
+    Global,
+    Project,
+    Both,
+}
+
+impl Default for AgentSyncScope {
+    fn default() -> Self {
+        Self::Both
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, TS, PartialEq, Eq, Hash)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+#[ts(use_ts_enum)]
+pub enum AgentSyncClient {
+    Claude,
+    Factory,
+    Codex,
+    Cursor,
+    Opencode,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, TS)]
+pub struct AgentSyncConfig {
+    #[serde(default)]
+    pub scope: AgentSyncScope,
+    #[serde(default = "default_sync_clients")]
+    pub clients: Vec<AgentSyncClient>,
+    #[serde(default)]
+    pub sync_before_run: bool,
+    #[serde(default)]
+    pub copy_mode: bool,
+}
+
+impl Default for AgentSyncConfig {
+    fn default() -> Self {
+        Self {
+            scope: AgentSyncScope::default(),
+            clients: default_sync_clients(),
+            sync_before_run: false,
+            copy_mode: false,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, TS)]
 pub struct Config {
     pub config_version: String,
@@ -47,6 +106,8 @@ pub struct Config {
     pub beta_workspaces_invitation_sent: bool,
     #[serde(default)]
     pub commit_reminder: bool,
+    #[serde(default)]
+    pub agent_sync: AgentSyncConfig,
 }
 
 impl Config {
@@ -75,6 +136,7 @@ impl Config {
             beta_workspaces: false,
             beta_workspaces_invitation_sent: false,
             commit_reminder: false,
+            agent_sync: AgentSyncConfig::default(),
         }
     }
 
@@ -128,6 +190,7 @@ impl Default for Config {
             beta_workspaces: false,
             beta_workspaces_invitation_sent: false,
             commit_reminder: false,
+            agent_sync: AgentSyncConfig::default(),
         }
     }
 }
