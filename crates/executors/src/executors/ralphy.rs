@@ -65,7 +65,8 @@ pub struct Ralphy {
 
 impl Ralphy {
     fn build_command_builder(&self) -> Result<CommandBuilder, CommandBuildError> {
-        let mut builder = CommandBuilder::new("ralphy");
+        let base = if cfg!(windows) { "ralphy.cmd" } else { "ralphy" };
+        let mut builder = CommandBuilder::new(base);
 
         if let Some(engine) = &self.engine {
             builder = builder.extend_params([engine_flag(engine)]);
