@@ -313,6 +313,10 @@ fn generate_schemas() -> Result<HashMap<&'static str, String>, serde_json::Error
             "droid",
             generate_json_schema::<executors::executors::droid::Droid>()?,
         ),
+        (
+            "ralphy",
+            generate_json_schema::<executors::executors::ralphy::Ralphy>()?,
+        ),
     ]);
     println!(
         "✅ JSON schemas generated. {} schemas created.",
