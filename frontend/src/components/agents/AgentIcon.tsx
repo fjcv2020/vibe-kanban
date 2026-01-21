@@ -40,6 +40,8 @@ export function getAgentName(
       return 'Droid';
     case BaseCodingAgent.RALPHY:
       return 'Ralphy';
+    default:
+      return 'Agent';
   }
 }
 

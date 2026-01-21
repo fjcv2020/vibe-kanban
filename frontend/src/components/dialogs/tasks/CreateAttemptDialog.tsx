@@ -158,7 +158,7 @@ const CreateAttemptDialogImpl = NiceModal.create<CreateAttemptDialogProps>(
           const requiresRepo =
             scope === AgentSyncScope.PROJECT ||
             scope === AgentSyncScope.BOTH;
-          const repoId = requiresRepo ? repos[0]?.repo_id : undefined;
+          const repoId = requiresRepo ? repos[0]?.repo_id ?? null : null;
           if (requiresRepo && !repoId) {
             setSyncError('Sync requires a repository selection.');
             return;

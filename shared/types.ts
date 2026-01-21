@@ -364,7 +364,7 @@ export type DirectoryListResponse = { entries: Array<DirectoryEntry>, current_pa
 
 export type SearchMode = "taskform" | "settings";
 
-export type Config = { config_version: string, theme: ThemeMode, executor_profile: ExecutorProfileId, disclaimer_acknowledged: boolean, onboarding_acknowledged: boolean, notifications: NotificationConfig, editor: EditorConfig, github: GitHubConfig, analytics_enabled: boolean, workspace_dir: string | null, last_app_version: string | null, show_release_notes: boolean, language: UiLanguage, git_branch_prefix: string, showcases: ShowcaseState, pr_auto_description_enabled: boolean, pr_auto_description_prompt: string | null, beta_workspaces: boolean, beta_workspaces_invitation_sent: boolean, commit_reminder: boolean, };
+export type Config = { config_version: string, theme: ThemeMode, executor_profile: ExecutorProfileId, disclaimer_acknowledged: boolean, onboarding_acknowledged: boolean, notifications: NotificationConfig, editor: EditorConfig, github: GitHubConfig, analytics_enabled: boolean, workspace_dir: string | null, last_app_version: string | null, show_release_notes: boolean, language: UiLanguage, git_branch_prefix: string, showcases: ShowcaseState, pr_auto_description_enabled: boolean, pr_auto_description_prompt: string | null, beta_workspaces: boolean, beta_workspaces_invitation_sent: boolean, commit_reminder: boolean, agent_sync: AgentSyncConfig, };
 
 export type NotificationConfig = { sound_enabled: boolean, push_enabled: boolean, sound_file: SoundFile, };
 
@@ -383,6 +383,12 @@ export enum SoundFile { ABSTRACT_SOUND1 = "ABSTRACT_SOUND1", ABSTRACT_SOUND2 = "
 export type UiLanguage = "BROWSER" | "EN" | "FR" | "JA" | "ES" | "KO" | "ZH_HANS" | "ZH_HANT";
 
 export type ShowcaseState = { seen_features: Array<string>, };
+
+export type AgentSyncConfig = { scope: AgentSyncScope, clients: Array<AgentSyncClient>, sync_before_run: boolean, copy_mode: boolean, };
+
+export enum AgentSyncScope { GLOBAL = "GLOBAL", PROJECT = "PROJECT", BOTH = "BOTH" }
+
+export enum AgentSyncClient { CLAUDE = "CLAUDE", FACTORY = "FACTORY", CODEX = "CODEX", CURSOR = "CURSOR", OPENCODE = "OPENCODE" }
 
 export type GitBranch = { name: string, is_current: boolean, is_remote: boolean, last_commit_date: Date, };
 
@@ -404,6 +410,28 @@ export type QueueStatus = { "status": "empty" } | { "status": "queued", message:
 
 export type ConflictOp = "rebase" | "merge" | "cherry_pick" | "revert";
 
+export type LinkStatus = { scope: AgentSyncScope, name: string, source: string, targets: Array<LinkTargetStatus>, };
+
+export type LinkTargetStatus = { path: string, status: LinkStatusKind, };
+
+export enum LinkStatusKind { LINKED = "LINKED", MISSING = "MISSING", CONFLICT = "CONFLICT" }
+
+export type AgentSyncApplyResult = { scope: AgentSyncScope, applied: number, skipped: number, conflicts: number, backup_dir: string, };
+
+export type AgentSyncUndoResult = { scope: AgentSyncScope, restored: number, removed: number, backup_dir: string, };
+
+export type AgentSyncStatusRequest = { scope: AgentSyncScope | null, repo_id: string | null, clients: Array<AgentSyncClient> | null, };
+
+export type AgentSyncStatusResponse = { statuses: Array<LinkStatus>, };
+
+export type AgentSyncApplyRequest = { scope: AgentSyncScope | null, repo_id: string | null, clients: Array<AgentSyncClient> | null, force: boolean | null, copy_mode: boolean | null, };
+
+export type AgentSyncApplyResponse = { results: Array<AgentSyncApplyResult>, };
+
+export type AgentSyncUndoRequest = { scope: AgentSyncScope | null, repo_id: string | null, };
+
+export type AgentSyncUndoResponse = { results: Array<AgentSyncUndoResult>, };
+
 export type ExecutorAction = { typ: ExecutorActionType, next_action: ExecutorAction | null, };
 
 export type McpConfig = { servers: { [key in string]?: JsonValue }, servers_path: Array<string>, template: JsonValue, preconfigured: JsonValue, is_toml_config: boolean, };
@@ -421,9 +449,9 @@ working_dir: string | null, };
 
 export type ScriptRequestLanguage = "Bash";
 
-export enum BaseCodingAgent { CLAUDE_CODE = "CLAUDE_CODE", AMP = "AMP", GEMINI = "GEMINI", CODEX = "CODEX", OPENCODE = "OPENCODE", CURSOR_AGENT = "CURSOR_AGENT", QWEN_CODE = "QWEN_CODE", COPILOT = "COPILOT", DROID = "DROID" }
+export enum BaseCodingAgent { CLAUDE_CODE = "CLAUDE_CODE", AMP = "AMP", GEMINI = "GEMINI", CODEX = "CODEX", OPENCODE = "OPENCODE", CURSOR_AGENT = "CURSOR_AGENT", QWEN_CODE = "QWEN_CODE", COPILOT = "COPILOT", DROID = "DROID", RALPHY = "RALPHY" }
 
-export type CodingAgent = { "CLAUDE_CODE": ClaudeCode } | { "AMP": Amp } | { "GEMINI": Gemini } | { "CODEX": Codex } | { "OPENCODE": Opencode } | { "CURSOR_AGENT": CursorAgent } | { "QWEN_CODE": QwenCode } | { "COPILOT": Copilot } | { "DROID": Droid };
+export type CodingAgent = { "CLAUDE_CODE": ClaudeCode } | { "AMP": Amp } | { "GEMINI": Gemini } | { "CODEX": Codex } | { "OPENCODE": Opencode } | { "CURSOR_AGENT": CursorAgent } | { "QWEN_CODE": QwenCode } | { "COPILOT": Copilot } | { "DROID": Droid } | { "RALPHY": Ralphy };
 
 export type AvailabilityInfo = { "type": "LOGIN_DETECTED", last_auth_timestamp: bigint, } | { "type": "INSTALLATION_FOUND" } | { "type": "NOT_FOUND" };
 
@@ -447,7 +475,7 @@ executor: BaseCodingAgent,
  */
 variant: string | null, };
 
-export type ExecutorConfig = { [key in string]?: { "CLAUDE_CODE": ClaudeCode } | { "AMP": Amp } | { "GEMINI": Gemini } | { "CODEX": Codex } | { "OPENCODE": Opencode } | { "CURSOR_AGENT": CursorAgent } | { "QWEN_CODE": QwenCode } | { "COPILOT": Copilot } | { "DROID": Droid } };
+export type ExecutorConfig = { [key in string]?: { "CLAUDE_CODE": ClaudeCode } | { "AMP": Amp } | { "GEMINI": Gemini } | { "CODEX": Codex } | { "OPENCODE": Opencode } | { "CURSOR_AGENT": CursorAgent } | { "QWEN_CODE": QwenCode } | { "COPILOT": Copilot } | { "DROID": Droid } | { "RALPHY": Ralphy } };
 
 export type ExecutorConfigs = { executors: { [key in BaseCodingAgent]?: ExecutorConfig }, };
 
@@ -488,6 +516,12 @@ export type Droid = { append_prompt: AppendPrompt, autonomy: Autonomy, model?: s
 export type Autonomy = "normal" | "low" | "medium" | "high" | "skip-permissions-unsafe";
 
 export type DroidReasoningEffort = "none" | "dynamic" | "off" | "low" | "medium" | "high";
+
+export type Ralphy = { append_prompt: AppendPrompt, mode: RalphyMode, engine?: RalphyEngine | null, base_command_override?: string | null, additional_params?: Array<string> | null, env?: { [key in string]?: string } | null, };
+
+export enum RalphyMode { TASK = "TASK", PRD = "PRD" }
+
+export enum RalphyEngine { CLAUDE = "CLAUDE", CODEX = "CODEX", CURSOR = "CURSOR", OPENCODE = "OPENCODE", QWEN = "QWEN", DROID = "DROID" }
 
 export type AppendPrompt = string | null;
 

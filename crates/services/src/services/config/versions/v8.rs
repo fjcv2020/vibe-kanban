@@ -27,22 +27,17 @@ fn default_sync_clients() -> Vec<AgentSyncClient> {
     ]
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize, TS, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, TS, PartialEq, Eq, Default)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 #[ts(use_ts_enum)]
 pub enum AgentSyncScope {
     Global,
     Project,
+    #[default]
     Both,
 }
 
-impl Default for AgentSyncScope {
-    fn default() -> Self {
-        Self::Both
-    }
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize, TS, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, TS, PartialEq, Eq, Hash)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 #[ts(use_ts_enum)]
 pub enum AgentSyncClient {

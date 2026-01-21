@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 use uuid::Uuid;
 
+use deployment::Deployment;
 use services::services::{
     agent_sync::{
         AgentSyncApplyResult, AgentSyncError, AgentSyncService, AgentSyncUndoResult, LinkStatus,
@@ -143,5 +144,8 @@ fn map_sync_error(err: AgentSyncError) -> ApiError {
             path.display()
         )),
         AgentSyncError::Io(err) => ApiError::Io(err),
+        AgentSyncError::Json(err) => ApiError::BadRequest(format!(
+            "Invalid backup manifest JSON: {err}"
+        )),
     }
 }

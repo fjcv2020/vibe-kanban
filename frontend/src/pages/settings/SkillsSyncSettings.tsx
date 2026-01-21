@@ -118,7 +118,7 @@ export function SkillsSyncSettings() {
     try {
       const response = await agentSyncApi.getStatus({
         scope,
-        repo_id: requiresRepo ? selectedRepoId : undefined,
+        repo_id: requiresRepo ? selectedRepoId : null,
         clients,
       });
       setStatuses(response.statuses);
@@ -140,7 +140,7 @@ export function SkillsSyncSettings() {
     try {
       await agentSyncApi.apply({
         scope,
-        repo_id: requiresRepo ? selectedRepoId : undefined,
+        repo_id: requiresRepo ? selectedRepoId : null,
         clients,
         copy_mode: copyMode,
         force: true,
@@ -164,7 +164,7 @@ export function SkillsSyncSettings() {
     try {
       await agentSyncApi.undo({
         scope,
-        repo_id: requiresRepo ? selectedRepoId : undefined,
+        repo_id: requiresRepo ? selectedRepoId : null,
       });
       setSuccess('Undo completed.');
     } catch (err) {

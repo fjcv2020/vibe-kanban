@@ -93,12 +93,14 @@ pub enum AgentSyncError {
     MissingProjectRoot,
     #[error(transparent)]
     Io(#[from] std::io::Error),
+    #[error(transparent)]
+    Json(#[from] serde_json::Error),
     #[error("Backup manifest not found at {0}")]
     BackupManifestMissing(PathBuf),
 }
 
-#[derive(Clone, Copy)]
-struct Roots<'a> {
+#[derive(Clone)]
+struct Roots {
     canonical_root: PathBuf,
     claude_root: PathBuf,
     factory_root: PathBuf,
@@ -106,8 +108,6 @@ struct Roots<'a> {
     cursor_root: PathBuf,
     opencode_root: PathBuf,
     opencode_config_root: PathBuf,
-    project_root: &'a Path,
-    home_dir: PathBuf,
 }
 
 #[derive(Clone, Default)]
@@ -271,10 +271,10 @@ fn expand_scope(scope: AgentSyncScope) -> Vec<AgentSyncScope> {
     }
 }
 
-fn resolve_roots<'a>(
+fn resolve_roots(
     scope: AgentSyncScope,
-    project_root: Option<&'a Path>,
-) -> Result<Roots<'a>, AgentSyncError> {
+    project_root: Option<&Path>,
+) -> Result<Roots, AgentSyncError> {
     let home_dir = dirs::home_dir().ok_or(AgentSyncError::HomeDirNotFound)?;
     let project_root = match scope {
         AgentSyncScope::Global => project_root.unwrap_or_else(|| Path::new(".")),
@@ -310,14 +310,12 @@ fn resolve_roots<'a>(
         cursor_root,
         opencode_root,
         opencode_config_root: home_dir.join(".config").join("opencode"),
-        project_root,
-        home_dir,
     })
 }
 
 fn get_mappings(
     scope: AgentSyncScope,
-    roots: &Roots<'_>,
+    roots: &Roots,
     clients: &[AgentSyncClient],
 ) -> Result<Vec<Mapping>, AgentSyncError> {
     let client_set: HashSet<AgentSyncClient> = clients.iter().copied().collect();
