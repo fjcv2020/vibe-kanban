@@ -31,3 +31,15 @@
 7. Output:
    - Update PRD with a "Ralph TUI alignment" section and decision points.
    - Propose scope and timeline for any integration.
+
+## Related: Ralphy CLI (michaelshimeles/ralphy)
+Notes from `C:\Users\fjcam\Desktop\AgentSquad\VibeKanban\ralphy\README.md`:
+- Provides an autonomous loop CLI with PRD/task sources, parallel agents, and branch/PR workflows.
+- Supports multiple engines (Claude, Codex, Cursor, OpenCode, Qwen, Droid) with model overrides.
+- Includes per-project config (`.ralphy/config.yaml`) with commands, rules, and boundaries.
+- Can source tasks from Markdown/YAML/GitHub issues and supports parallel groups.
+
+Follow-up tasks:
+1. Compare Ralphy's config schema to VibeKanban agent sync settings (rules/commands/skills).
+2. Identify any reusable conventions (PRD parsing, parallel group handling, branch naming).
+3. Decide whether to interop by importing `.ralphy/config.yaml` or exporting from VibeKanban.
