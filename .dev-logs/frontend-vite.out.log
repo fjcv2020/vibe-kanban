@@ -1,6 +1,7 @@
 [sentry-vite-plugin] Info: Sending telemetry data on issues and performance to Sentry. To disable telemetry, set `options.telemetry` to `false`.
+Re-optimizing dependencies because lockfile has changed
 
-  VITE v5.4.19  ready in 1742 ms
+  VITE v5.4.19  ready in 1654 ms
 
   ➜  Local:   http://localhost:3000/
-  ➜  Network: use --host to expose
+  ➜  Network: http://192.168.1.151:3000/
