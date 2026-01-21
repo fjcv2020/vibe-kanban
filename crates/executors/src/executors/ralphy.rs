@@ -125,6 +125,16 @@ impl StandardCodingAgentExecutor for Ralphy {
             .current_dir(current_dir)
             .args(&args);
 
+        #[cfg(windows)]
+        {
+            if let Ok(appdata) = std::env::var("APPDATA") {
+                let npm_bin = PathBuf::from(appdata).join("npm");
+                let current_path = std::env::var("PATH").unwrap_or_default();
+                let new_path = format!("{};{}", npm_bin.display(), current_path);
+                command.env("PATH", new_path);
+            }
+        }
+
         env.clone()
             .with_profile(&self.cmd)
             .apply_to_command(&mut command);
