@@ -13,9 +13,15 @@
         "agentsDesc": "Configuraciones de agentes",
         "mcp": "Servidores MCP",
         "mcpDesc": "Servidores de Protocolo de Contexto de Modelo (MCP)",
+        "skills-sync": "Skills y Sync",
+        "skills-syncDesc": "Sincroniza skills, comandos y hooks",
         "organizations": "Organization Settings",
         "organizationsDesc": "Manage organization members and permissions"
       }
+    },
+    "skillsSync": {
+      "title": "Skills y Sync",
+      "description": "Configura la sincronización de .agents, skills y enlaces de CLI."
     },
     "general": {
       "loading": "Cargando configuración...",

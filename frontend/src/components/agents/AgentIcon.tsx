@@ -38,6 +38,10 @@ export function getAgentName(
       return 'Copilot';
     case BaseCodingAgent.DROID:
       return 'Droid';
+    case BaseCodingAgent.RALPHY:
+      return 'Ralphy';
+    default:
+      return 'Agent';
   }
 }
 
@@ -81,6 +85,9 @@ export function AgentIcon({ agent, className = 'h-4 w-4' }: AgentIconProps) {
       break;
     case BaseCodingAgent.DROID:
       iconPath = `/agents/droid${suffix}.svg`;
+      break;
+    case BaseCodingAgent.RALPHY:
+      iconPath = `/agents/ralphy${suffix}.svg`;
       break;
     default:
       return null;

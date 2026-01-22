@@ -23,9 +23,11 @@ import { useTaskAttemptsWithSessions } from '@/hooks/useTaskAttempts';
 import { useProject } from '@/contexts/ProjectContext';
 import { useUserSystem } from '@/components/ConfigProvider';
 import { paths } from '@/lib/paths';
+import { agentSyncApi } from '@/lib/api';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { defineModal } from '@/lib/modals';
 import type { ExecutorProfileId, BaseCodingAgent } from 'shared/types';
+import { AgentSyncScope } from 'shared/types';
 import { useKeySubmitTask, Scope } from '@/keyboard';
 
 export interface CreateAttemptDialogProps {
@@ -50,6 +52,7 @@ const CreateAttemptDialogImpl = NiceModal.create<CreateAttemptDialogProps>(
 
     const [userSelectedProfile, setUserSelectedProfile] =
       useState<ExecutorProfileId | null>(null);
+    const [syncError, setSyncError] = useState<string | null>(null);
 
     const { data: attempts = [], isLoading: isLoadingAttempts } =
       useTaskAttemptsWithSessions(taskId, {
@@ -148,6 +151,26 @@ const CreateAttemptDialogImpl = NiceModal.create<CreateAttemptDialogProps>(
         return;
       try {
         const repos = getWorkspaceRepoInputs();
+        setSyncError(null);
+
+        if (config?.agent_sync?.sync_before_run) {
+          const scope = config.agent_sync.scope;
+          const requiresRepo =
+            scope === AgentSyncScope.PROJECT ||
+            scope === AgentSyncScope.BOTH;
+          const repoId = requiresRepo ? repos[0]?.repo_id ?? null : null;
+          if (requiresRepo && !repoId) {
+            setSyncError('Sync requires a repository selection.');
+            return;
+          }
+          await agentSyncApi.apply({
+            scope,
+            repo_id: repoId,
+            clients: config.agent_sync.clients,
+            copy_mode: config.agent_sync.copy_mode,
+            force: true,
+          });
+        }
 
         await createAttempt({
           profile: effectiveProfile,
@@ -181,6 +204,9 @@ const CreateAttemptDialogImpl = NiceModal.create<CreateAttemptDialogProps>(
           </DialogHeader>
 
           <div className="space-y-4 py-4">
+            {syncError && (
+              <div className="text-sm text-destructive">{syncError}</div>
+            )}
             {profiles && (
               <div className="space-y-2">
                 <ExecutorProfileSelector

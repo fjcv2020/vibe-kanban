@@ -19,6 +19,7 @@ import {
   ProjectSettings,
   ReposSettings,
   SettingsLayout,
+  SkillsSyncSettings,
 } from '@/pages/settings/';
 import { UserSystemProvider, useUserSystem } from '@/components/ConfigProvider';
 import { ThemeProvider } from '@/components/ThemeProvider';
@@ -166,6 +167,7 @@ function AppContent() {
                 />
                 <Route path="agents" element={<AgentSettings />} />
                 <Route path="mcp" element={<McpSettings />} />
+                <Route path="skills-sync" element={<SkillsSyncSettings />} />
               </Route>
               <Route
                 path="/mcp-servers"

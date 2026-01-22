@@ -78,6 +78,12 @@ import {
   PushError,
   TokenResponse,
   CurrentUserResponse,
+  AgentSyncStatusRequest,
+  AgentSyncStatusResponse,
+  AgentSyncApplyRequest,
+  AgentSyncApplyResponse,
+  AgentSyncUndoRequest,
+  AgentSyncUndoResponse,
   QueueStatus,
   PrCommentsResponse,
   MergeTaskAttemptRequest,
@@ -914,6 +920,36 @@ export const configApi = {
       `/api/agents/check-availability?executor=${encodeURIComponent(agent)}`
     );
     return handleApiResponse<AvailabilityInfo>(response);
+  },
+};
+
+export const agentSyncApi = {
+  getStatus: async (
+    data: AgentSyncStatusRequest
+  ): Promise<AgentSyncStatusResponse> => {
+    const response = await makeRequest('/api/agent-sync/status', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    return handleApiResponse<AgentSyncStatusResponse>(response);
+  },
+  apply: async (
+    data: AgentSyncApplyRequest
+  ): Promise<AgentSyncApplyResponse> => {
+    const response = await makeRequest('/api/agent-sync/apply', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    return handleApiResponse<AgentSyncApplyResponse>(response);
+  },
+  undo: async (
+    data: AgentSyncUndoRequest
+  ): Promise<AgentSyncUndoResponse> => {
+    const response = await makeRequest('/api/agent-sync/undo', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    return handleApiResponse<AgentSyncUndoResponse>(response);
   },
 };
 

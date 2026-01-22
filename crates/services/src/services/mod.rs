@@ -1,4 +1,5 @@
 pub mod analytics;
+pub mod agent_sync;
 pub mod approvals;
 pub mod auth;
 pub mod config;

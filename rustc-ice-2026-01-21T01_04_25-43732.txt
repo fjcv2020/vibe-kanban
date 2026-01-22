@@ -1,0 +1,45 @@
+thread 'rustc' panicked at /rustc-dev/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493\compiler\rustc_query_system\src\dep_graph\graph.rs:1372:32:
+index out of bounds: the len is 1326827 but the index is 1772346
+stack backtrace:
+   0:     0x7ffbde1aa1de - std::backtrace_rs::backtrace::win64::trace
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\..\..\backtrace\src\backtrace\win64.rs:85
+   1:     0x7ffbde1aa1de - std::backtrace_rs::backtrace::trace_unsynchronized
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\..\..\backtrace\src\backtrace\mod.rs:66
+   2:     0x7ffbde1aa1de - std::backtrace::Backtrace::create
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\backtrace.rs:331
+   3:     0x7ffbde1aa11a - std::backtrace::Backtrace::force_capture
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\backtrace.rs:312
+   4:     0x7ffbdf98d94c - core[b10617447b79c3b6]::slice::sort::unstable::heapsort::heapsort::<((rustc_lint_defs[55914bf1fb363bcf]::Level, &str), usize), <((rustc_lint_defs[55914bf1fb363bcf]::Level, &str), usize) as core[b10617447b79c3b6]::cmp::PartialOrd>::lt>
+   5:     0x7ffbde1bd281 - std::panicking::panic_with_hook
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\panicking.rs:833
+   6:     0x7ffbde1a3704 - std::panicking::panic_handler::closure$0
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\panicking.rs:698
+   7:     0x7ffbde1a0b5f - std::sys::backtrace::__rust_end_short_backtrace<std::panicking::panic_handler::closure_env$0,never$>
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\sys\backtrace.rs:176
+   8:     0x7ffbde1a42be - std::panicking::panic_handler
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\panicking.rs:689
+   9:     0x7ffbe229189d - core::panicking::panic_fmt
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\core\src\panicking.rs:80
+  10:     0x7ffbe229160a - core::panicking::panic_bounds_check
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\core\src\panicking.rs:271
+  11:     0x7ffbdefec671 - RINvCs1Fy0pGx6Mev_21rustc_data_structures7outlineNCINvMs3_NtNtCs3g3ukGuukiB_18rustc_query_system9dep_graph5graphINtBU_12DepGraphDataNtNtCs2e14MyY4FST_12rustc_middle9dep_graph8DepsTypeE52assert_dep_node_not_yet_allocated_in_current_sessionNtNtCsaa5znaIS3Sk_
+  12:     0x7ffbdefeb871 - RINvCs1Fy0pGx6Mev_21rustc_data_structures7outlineNCINvMs3_NtNtCs3g3ukGuukiB_18rustc_query_system9dep_graph5graphINtBU_12DepGraphDataNtNtCs2e14MyY4FST_12rustc_middle9dep_graph8DepsTypeE52assert_dep_node_not_yet_allocated_in_current_sessionNtNtCsaa5znaIS3Sk_
+  13:     0x7ffbddce8f6f - rustc_query_impl[fa7471587d55ebc1]::profiling_support::alloc_self_profile_query_strings
+  14:     0x7ffbddd9a9f6 - rustc_codegen_ssa[c1121431c37ca2f4]::base::determine_cgu_reuse
+  15:     0x7ffbdb7e9db6 - rustc_interface[986486068fb2a34e]::interface::parse_cfg
+  16:     0x7ffbdb849f00 - <rustc_codegen_llvm[80b08c9d068a808d]::LlvmCodegenBackend as rustc_codegen_ssa[c1121431c37ca2f4]::traits::backend::CodegenBackend>::codegen_crate
+  17:     0x7ffbdb7af2bc - <rustc_interface[986486068fb2a34e]::queries::Linker>::codegen_and_build_linker
+  18:     0x7ffbdb759f44 - std[cd0397b9f8d6eca1]::sys::backtrace::__rust_begin_short_backtrace::<std[cd0397b9f8d6eca1]::thread::lifecycle::spawn_unchecked<ctrlc[d71c8eb333b9981f]::set_handler_inner<rustc_driver_impl[7567023cd08d134f]::install_ctrlc_handler::{closure#0}>::{closure#0}, ()>::{closure#1}::{closure#0}::{closure#0}, ()>
+  19:     0x7ffbdb75508f - RINvNtNtCshBhF7HOenvN_3std3sys9backtrace28___rust_begin_short_backtraceNCNCINvNtCsd5bjWkDf5Eg_15rustc_interface4util26run_in_thread_with_globalsNCINvB1e_31run_in_thread_pool_with_globalsNCINvNtB1g_9interface12run_compileruNCNvCsa4VFjvCuixT_17rustc_driver_i
+  20:     0x7ffbdb7607f9 - std[cd0397b9f8d6eca1]::sys::backtrace::__rust_begin_short_backtrace::<std[cd0397b9f8d6eca1]::thread::lifecycle::spawn_unchecked<ctrlc[d71c8eb333b9981f]::set_handler_inner<rustc_driver_impl[7567023cd08d134f]::install_ctrlc_handler::{closure#0}>::{closure#0}, ()>::{closure#1}::{closure#0}::{closure#0}, ()>
+  21:     0x7ffbde1c6e48 - std::sys::thread::windows::impl$0::new::thread_start
+                               at /rustc/83e49b75e7daf827e4390ae0ccbcb0d0e2c96493/library\std\src\sys\thread\windows.rs:59
+  22:     0x7ffc997ce8d7 - BaseThreadInitThunk
+  23:     0x7ffc9a82c53c - RtlUserThreadStart
+
+
+rustc version: 1.93.0-nightly (83e49b75e 2025-12-03)
+platform: x86_64-pc-windows-msvc
+
+query stack during panic:
+end of query stack
